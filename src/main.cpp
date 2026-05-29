@@ -12,20 +12,7 @@ using namespace std;
 using namespace cv;
 namespace fs = std::__fs::filesystem;
 
-/* 
-bool check_for_match(string text, Mat image2){
-    regex invoicePattern("MTL[0-9]{5}");
-            sregex_iterator begin(text.begin(), text.end(), invoicePattern);
-            sregex_iterator end;
-            smatch match;
-            bool isMatched =  false;
-            for (sregex_iterator i = begin; i != end; ++i) {
-                match = *i;
-                isMatched = true;
-            }
-        return isMatched;
-};
-    */
+
 void zoomer(Mat &img){
     double zoom_factor = 2.0;
     Mat zoomed_image;
@@ -66,7 +53,7 @@ int main (int argc, char** argv){
         //check if given path is a directory
         if(fs::is_directory(directoryPath)){
             for(const auto& entry : fs::directory_iterator(directoryPath)){
-                //check if given entry is a regular file //"/Users/yohannthobytimothee/Desktop/INV_IMG"
+                //check if given entry is a regular file //"/your_file_path/IMG.jpg"
                 if(fs::is_regular_file(entry.path())){
                     string filePath = entry.path().string();
                     cout << "Processing file: " << filePath << endl;
@@ -80,20 +67,7 @@ int main (int argc, char** argv){
                     bitwise_not(image, invertedImage);
                     outputText = to_text(invertedImage);
 
-                    /*
                     
-                    tesseract::TessBaseAPI *ocr = new tesseract::TessBaseAPI();
-                    //intializes the object to the english languages
-                    ocr->Init(NULL, "eng", tesseract::OEM_LSTM_ONLY);
-                    //segments the image PSM_AUTO || PASM_N{1...13} tells the mode of segmentation
-                    ocr->SetPageSegMode(tesseract::PSM_AUTO_OSD);
-                    //setting the image
-                    ocr->SetImage(invertedImage.data, invertedImage.cols, invertedImage.rows, 3, invertedImage.step);
-                    //ocr->SetImage(image.data, image.cols, image.rows, 3, image.step);
-                    outputText = string(ocr->GetUTF8Text());
-                    ocr->End();
-                    delete ocr;
-                    */
                     regex invoicePattern("MTL[0-9]{5}");
                     sregex_iterator begin(outputText.begin(), outputText.end(), invoicePattern);
                     sregex_iterator end;
